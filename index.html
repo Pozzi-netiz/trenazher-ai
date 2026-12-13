@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажер алгоритму стрічки</title>
+<meta name="claude:search" content="Навчальний симулятор алгоритму соцмереж і квіз українською. Людина обирає теми, реагує на вигадані пости й бачить, як стрічка підлаштовується під реакції. Інші назви: симулятор стрічки, алгоритм рекомендацій, інформаційна бульбашка.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#14162B;--card:#1F2240;--light:#F6F4EF;--mute:#B9BCD6;--accent:#FF6B4A;--blue:#7AA7FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--light);font:400 16px/1.45 Inter,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:Unbounded,Arial,sans-serif;line-height:1.2;margin:0 0 12px}
+h1{font-size:24px} h2{font-size:19px}
+p{margin:0 0 12px} .mute{color:var(--mute);font-size:14px}
+button{font:600 16px Inter,Arial,sans-serif;border:2px solid transparent;border-radius:12px;padding:13px 14px;cursor:pointer;background:var(--card);color:var(--light)}
+button:focus-visible{outline:3px solid var(--blue)}
+button.main{background:var(--accent);color:var(--dark);width:100%;margin-top:8px}
+button:disabled{opacity:.45;cursor:default}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.tabs button[aria-selected=true]{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.grid button[aria-pressed=true]{border-color:var(--accent);background:#3A2A3A}
+.post{background:var(--card);border-radius:18px;padding:22px 18px;text-align:center;margin-bottom:10px}
+.post .pic{font-size:72px;line-height:1.2}
+.post b{display:block;font-size:18px;margin:8px 0 4px}
+.why{color:var(--blue);font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--accent);min-width:2px}
+.box{background:var(--card);border-radius:16px;padding:16px;margin:16px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:400}
+.opt.ok{border-color:#7AA7FF;background:#223461}
+.opt.no{border-color:var(--accent);background:#4A2630}
+.big{font:800 40px Unbounded,Arial,sans-serif;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="tabs" role="tablist">
+<button id="t-sim" role="tab" aria-selected="true">Симулятор</button>
+<button id="t-quiz" role="tab" aria-selected="false">Квіз</button>
+</div>
+<section id="sim"></section>
+<section id="quiz" hidden></section>
+</main>
+<script>
+"use strict";
+const TOPICS = [
+ {n:"Спорт",e:"⚽",t:["Гол на останній секунді","Тренування за 10 хвилин","Найдивніший удар сезону"]},
+ {n:"Ігри",e:"🎮",t:["Пройшов боса без урону","Секрет, який ніхто не знав","Топ-5 ігор на вечір"]},
+ {n:"Музика",e:"🎧",t:["Новий трек уже в трендах","Кавер у метро","Вгадай пісню за 2 секунди"]},
+ {n:"Гумор",e:"😂",t:["Коли вчитель каже «коротко»","Кіт проти огірка","Очікування та реальність"]},
+ {n:"Новини",e:"📰",t:["Що сталося за ніч","Гаряча суперечка в мережі","Пояснюємо за хвилину"]},
+ {n:"Наука",e:"🔬",t:["Чому небо синє","Експеримент із сухим льодом","Фото з телескопа"]},
+ {n:"Тварини",e:"🐶",t:["Собака зустрічає господаря","Єнот миє печиво","Кошеня вчиться стрибати"]},
+ {n:"Мода",e:"👟",t:["Образ за 500 гривень","Що носять цієї зими","Кросівки: оригінал чи копія"]}
+];
+const ROUNDS = 15;
+const $ = id => document.getElementById(id);
+let s;
+
+function start(mode, chosen){
+  s = {mode, chosen, i:0, w:TOPICS.map(()=>1), shown:[], last:-1};
+  next();
+}
+function pick(){
+  if (s.mode === "plain" || Math.random() < 0.1) return Math.floor(Math.random()*TOPICS.length);
+  // на перших трьох постах алгоритм «промацує» інтереси, які людина назвала сама
+  if (s.i < s.chosen.length) return s.chosen[s.i];
+  const p = s.w.map(x => Math.pow(x,1.6));
+  let r = Math.random()*p.reduce((a,b)=>a+b,0);
+  for (let k=0;k<p.length;k++){ r -= p[k]; if (r<=0) return k; }
+  return p.length-1;
+}
+function bars(values){
+  const total = values.reduce((a,b)=>a+b,0) || 1;
+  return values.map((v,k)=>({v,k})).sort((a,b)=>b.v-a.v).map(({v,k})=>{
+    const pc = Math.round(v/total*100);
+    return `<div class="bar"><span>${TOPICS[k].e} ${TOPICS[k].n}</span><span><i style="width:${pc}%"></i></span><span>${pc}%</span></div>`;
+  }).join("");
+}
+function intro(){
+  const chosen = new Set();
+  $("sim").innerHTML = `<h1>Хто обирає твою стрічку?</h1>
+  <p>Обери <b>3 теми</b>, які тобі справді цікаві. Потім переглянь ${ROUNDS} постів і реагуй так, як зазвичай.</p>
+  <div class="grid">${TOPICS.map((t,k)=>`<button aria-pressed="false" data-k="${k}">${t.e} ${t.n}</button>`).join("")}</div>
+  <button class="main" id="go" disabled>Обери ще 3</button>`;
+  $("sim").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (chosen.has(k)) chosen.delete(k); else if (chosen.size < 3) chosen.add(k);
+    b.setAttribute("aria-pressed", chosen.has(k));
+    $("go").disabled = chosen.size !== 3;
+    $("go").textContent = chosen.size === 3 ? "Відкрити стрічку" : `Обери ще ${3-chosen.size}`;
+  });
+  $("go").onclick = () => start("algo", [...chosen]);
+}
+function next(){
+  if (s.i >= ROUNDS) return result();
+  const k = pick(), T = TOPICS[k];
+  let title = T.t[Math.floor(Math.random()*T.t.length)];
+  if (title === s.title) title = T.t[(T.t.indexOf(title)+1)%T.t.length];
+  s.title = title; s.shown.push(k);
+  const why = s.mode === "plain" ? "Випадковий пост: реакції не враховуються"
+    : s.w[k] > 2 ? "Бо ти реагував(-ла) на схожі пости"
+    : s.chosen.includes(k) ? "Бо ти обрав(-ла) цю тему" : "Алгоритм перевіряє, чи тобі зайде";
+  $("sim").innerHTML = `<p class="mute">${s.mode==="plain"?"Стрічка без персоналізації":"Стрічка з алгоритмом"} · пост ${s.i+1} з ${ROUNDS}</p>
+  <div class="post"><div class="pic">${T.e}</div><b>${title}</b><span class="mute">${T.n}</span><p class="why">${why}</p></div>
+  <div class="acts">
+   <button data-a="skip">⏭ Пропустити</button><button data-a="watch">👀 Додивитися</button>
+   <button data-a="like">❤️ Лайк</button><button data-a="no">🚫 Не цікаво</button>
+  </div>
+  ${s.mode==="algo" ? `<div class="box"><h2>Що алгоритм про тебе думає</h2>${bars(s.w)}</div>` : ""}`;
+  $("sim").querySelectorAll("[data-a]").forEach(b => b.onclick = () => react(k, b.dataset.a));
+}
+function react(k, a){
+  if (s.mode === "algo"){
+    if (a==="like") s.w[k] += 3;
+    else if (a==="watch") s.w[k] += 1.5;
+    else if (a==="skip") s.w[k] *= 0.6;
+    else s.w[k] *= 0.2;
+  }
+  s.i++; next();
+}
+function result(){
+  const count = TOPICS.map((_,k)=>s.shown.filter(x=>x===k).length);
+  const top = count.indexOf(Math.max(...count));
+  const inChosen = s.shown.filter(k=>s.chosen.includes(k)).length;
+  const unseen = TOPICS.filter((_,k)=>!count[k]).map(t=>t.n);
+  const plain = s.mode === "plain";
+  $("sim").innerHTML = `<h1>${plain?"Стрічка без алгоритму":"Твоя стрічка готова"}</h1>
+  <p class="big">${Math.round(count[top]/ROUNDS*100)}%</p>
+  <p>стрічки зайняла тема «${TOPICS[top].n}»${s.chosen.includes(top)?" (ти її обирав(-ла))":" (ти її НЕ обирав(-ла))"}.</p>
+  <p>Постів із твоїх 3 тем: <b>${inChosen} з ${ROUNDS}</b>.<br>Тем, яких ти взагалі не побачив(-ла): <b>${unseen.length}</b>${unseen.length?" ("+unseen.join(", ")+")":""}.</p>
+  <div class="box"><h2>Що тобі показали</h2>${bars(count)}</div>
+  <p>Кожну реакцію робиш ти. А що показати далі, вирішує алгоритм.</p>
+  <p class="mute">Це спрощена модель. Справжні соцмережі враховують тисячі сигналів.</p>
+  <button class="main" id="cmp">${plain?"Спробувати з алгоритмом":"Порівняти: стрічка без алгоритму"}</button>
+  <button class="main" id="again">Почати спочатку</button>`;
+  $("cmp").onclick = () => start(plain?"algo":"plain", s.chosen);
+  $("again").onclick = intro;
+  scrollTo(0,0);
+}
+
+const QUIZ = [
+ {q:"Що алгоритм стрічки намагається передбачити?",o:["Що тобі корисно для навчання","З чим ти, ймовірно, будеш взаємодіяти","Що опубліковано найпізніше"],a:1,x:"Meta описує це так: система прогнозує, чи сподобається тобі пост, скільки часу ти на ньому проведеш, чи поділишся ним."},
+ {q:"Що TikTok вважає сильним сигналом інтересу?",o:["Ти додивився(-лась) довге відео до кінця","Країна, в якій ти живеш","Кількість підписників автора"],a:0,x:"За поясненням TikTok, перегляд до кінця важить більше за слабкі сигнали, а кількість підписників не є прямим фактором."},
+ {q:"Meta на 3 місяці ввімкнула частині людей хронологічну стрічку. Що сталося з їхніми політичними поглядами?",o:["Різко змінилися","Суттєво не змінилися","Усі перестали читати новини"],a:1,x:"Guess та ін., Science, 2023: люди проводили в соцмережах менше часу, але поляризація суттєво не змінилася."},
+ {q:"Які дії справді впливають на твою стрічку?",o:["Лише лайки","Лише підписки","Лайки, перегляди, пропуски, поширення та інші"],a:2,x:"YouTube пише, що його система вчиться на понад 80 мільярдах сигналів щодня."},
+ {q:"Що великі платформи мають запропонувати користувачам у ЄС за законом DSA?",o:["Стрічку, не побудовану на профілюванні","Повну заборону реклами","Ліміт 1 година на день"],a:0,x:"Стаття 38 Digital Services Act: щонайменше один варіант рекомендацій без профілювання."}
+];
+function quiz(i=0, score=0){
+  if (i >= QUIZ.length){
+    $("quiz").innerHTML = `<h1>Результат</h1><p class="big">${score} з ${QUIZ.length}</p>
+    <p>${score>=4?"Ти добре розумієш, як працює стрічка.":"Тепер ти знаєш більше, ніж до квізу. Спробуй ще раз."}</p>
+    <button class="main" id="redo">Пройти ще раз</button>`;
+    $("redo").onclick = () => quiz();
+    return;
+  }
+  const Q = QUIZ[i];
+  $("quiz").innerHTML = `<p class="mute">Питання ${i+1} з ${QUIZ.length}</p><h2>${Q.q}</h2>
+  ${Q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}<div id="fb" aria-live="polite"></div>`;
+  const opts = $("quiz").querySelectorAll(".opt");
+  opts.forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, ok = k === Q.a;
+    opts.forEach(x => x.disabled = true);
+    opts[Q.a].classList.add("ok"); if (!ok) b.classList.add("no");
+    $("fb").innerHTML = `<div class="box"><b>${ok?"Правильно!":"Не зовсім."}</b> ${Q.x}</div><button class="main" id="nx">Далі</button>`;
+    $("nx").onclick = () => quiz(i+1, score + (ok?1:0));
+  });
+}
+function tab(name){
+  for (const n of ["sim","quiz"]){ $(n).hidden = n!==name; $("t-"+n).setAttribute("aria-selected", n===name); }
+}
+$("t-sim").onclick = () => tab("sim");
+$("t-quiz").onclick = () => tab("quiz");
+intro(); quiz();
+</script>
+</body>
+</html>
