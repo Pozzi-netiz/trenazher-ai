@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ШІ у навчанні: репетитор чи милиця?</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#14162B;--card:#1F2240;--light:#F6F4EF;--mute:#B9BCD6;--accent:#FF6B4A;--blue:#7AA7FF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--light);font:400 26px/1.4 Inter,Arial,sans-serif}
+.slide{display:none;position:fixed;inset:0;background:var(--dark);padding:5vh 7vw;flex-direction:column;justify-content:center;overflow:auto}
+.slide.on{display:flex}
+h1,h2{font-family:Unbounded,Arial,sans-serif;line-height:1.15;margin:0 0 3vh}
+h1{font-size:clamp(30px,5vw,64px)} h2{font-size:clamp(26px,3.6vw,46px)}
+p{margin:0 0 1.5vh}
+.mute{color:var(--mute)} .acc{color:var(--accent)} .blue{color:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.card{background:var(--card);border-radius:20px;padding:3vh 2vw}
+.card h3{margin:0 0 1vh;font:600 1.1em Inter,Arial,sans-serif}
+.src{font-size:.72em}
+.src li{margin-bottom:1.6vh} .src a{color:var(--blue);word-break:break-all}
+.bars{display:grid;gap:2vh}
+.b{display:grid;grid-template-columns:30% 1fr;gap:1.5vw;align-items:center}
+.b i{display:block;height:4.5vh;border-radius:8px;background:var(--blue)}
+.b i.neg{background:var(--accent)}
+.b span.v{font-weight:600;display:flex;align-items:center;gap:1vw}.b i{flex:none}
+.zero{position:relative}
+.big{font:800 clamp(40px,7vw,90px) Unbounded,Arial,sans-serif}
+.q{font:600 clamp(26px,3.6vw,44px)/1.25 Unbounded,Arial,sans-serif}
+.num{position:fixed;right:2vw;bottom:2vh;color:var(--mute);font-size:16px}
+.who{position:fixed;left:2vw;bottom:2vh;color:var(--mute);font-size:16px}
+.notes{display:none;position:fixed;left:0;right:0;bottom:0;background:#000d;color:#fff;padding:2vh 4vw;font-size:19px;z-index:9;max-height:40vh;overflow:auto}
+.notes.on{display:block}
+ul{margin:0;padding-left:1.1em} li{margin-bottom:1vh}
+</style>
+</head>
+<body>
+
+<section class="slide on" data-who="Спікер 1" data-t="0:25" data-notes="Привітання, одразу питання до залу: «Хто сьогодні вже питав у ШІ відповідь на домашку?» Підняти руки. Потім назвати тему й проблемне питання. Не пояснювати, просто прочитати.">
+<p class="mute">Проєкт · групова презентація</p>
+<h1>ШІ у навчанні: репетитор чи милиця?</h1>
+<p class="q acc">Чи допомагає ШІ нам вчитися, чи вчиться за нас?</p>
+<p class="mute">Це питання без однієї правильної відповіді. Далі розберемо, що кажуть дослідження, і ти перевіриш на собі.</p>
+</section>
+
+<section class="slide" data-who="Спікер 1" data-t="0:45" data-notes="Пояснити, чому питання відкрите: обидві сторони мають аргументи. Ліва колонка — чому ШІ допомагає, права — чому може шкодити. Закінчити фразою: «Тому ми шукали не думку, а дані».">
+<h2>Чому на це питання немає простої відповіді</h2>
+<div class="cols">
+<div class="card"><h3 class="blue">Аргументи «за»</h3><ul><li>Пояснює тему простими словами в будь-який час</li><li>Дає підказку саме тоді, коли застряг</li><li>Доступний усім, не лише тим, хто може оплатити репетитора</li></ul></div>
+<div class="card"><h3 class="acc">Аргументи «проти»</h3><ul><li>Легко просто списати готову відповідь</li><li>Здається, що ти розумієш, а насправді ні</li><li>Мозок менше тренується, якщо думає ШІ</li></ul></div>
+</div>
+</section>
+
+<section class="slide" data-who="Спікер 2" data-t="0:55" data-notes="Показати числа зліва направо. Практика: обидві групи з ШІ показали кращі результати (+48% і +127%). Іспит без ШІ: група, що отримувала відповіді, на 17% гірша, група з підказками на рівні контрольної. Важливо: учні з GPT Base переоцінили, скільки навчилися. Дослідження: майже 1000 старшокласників, математика, Туреччина, опубліковано в PNAS у 2025.">
+<h2>Дослідження 1: школярі та ШІ</h2>
+<p class="mute">Майже 1000 старшокласників, математика. Bastani та ін., PNAS, 2025. Результат відносно контрольної групи без ШІ.</p>
+<div class="bars">
+ <p style="margin:0"><b>Під час практики з ШІ</b></p>
+ <div class="b"><span>ШІ дає відповіді</span><span class="v"><i style="width:19%"></i> +48%</span></div>
+ <div class="b"><span>ШІ-репетитор</span><span class="v"><i style="width:50%"></i> +127%</span></div>
+ <p style="margin:1vh 0 0"><b>На іспиті без ШІ</b></p>
+ <div class="b"><span>ШІ дає відповіді</span><span class="v"><i class="neg" style="width:7%"></i> <span class="acc">−17%</span></span></div>
+ <div class="b"><span>ШІ-репетитор</span><span class="v">≈ без змін (0%)</span></div>
+</div>
+<p style="margin-top:1vh">Різниця в тому, <b>як</b> використовують ШІ: репетитор підказував, а не віддавав відповідь.</p>
+</section>
+
+<section class="slide" data-who="Спікер 2" data-t="0:45" data-notes="Друге дослідження: MIT, есе, ЕЕГ, 54 учасники. Три групи: ШІ, пошуковик, без інструментів. У тих, хто писав із ШІ, слабша взаємодія ділянок мозку й гірше пам'ятають власний текст. Одразу сказати про обмеження: це препринт, вибірка мала, лише есе. Тому це підказка, а не доказ. Закінчити переходом до слайда з тренажером.">
+<h2>Дослідження 2: що відбувається в мозку</h2>
+<div class="cols">
+<div class="card"><h3 class="blue">Що знайшли</h3><ul><li>MIT, 54 учасники пишуть есе: з ШІ, з пошуком або без нічого</li><li>З ШІ — найслабші зв'язки між ділянками мозку (ЕЕГ)</li><li>Ці учасники гірше цитували власні тексти</li></ul></div>
+<div class="card"><h3 class="acc">Чому обережно</h3><ul><li>Це препринт: його ще не перевірили рецензенти</li><li>Мало учасників: у 4-й сесії лише 18</li><li>Лише написання есе, автори самі попереджають про вузький контекст</li></ul></div>
+</div>
+</section>
+
+<section class="slide" data-who="Спікер 3" data-t="1:10" data-notes="Попросити всіх відкрити тренажер за QR або посиланням (дати 15 секунд). Пояснити правила: 6 задач на практику в обраному режимі, потім контрольна без ШІ. Просимо обрати різні режими: одна половина залу «ШІ дає відповідь», інша «ШІ-репетитор». Дати 40 секунд пограти. Потім запитати двох-трьох людей про результат: практика проти контрольної. Якщо тренажер не відкривається, показати його з екрана.">
+<h2>Перевір на собі</h2>
+<div class="cols" style="align-items:center">
+<div>
+<p><b>1.</b> Скануй QR і відкрий тренажер</p>
+<p><b>2.</b> Обери режим: <span class="blue">«ШІ дає відповідь»</span> або <span class="blue">«ШІ-репетитор»</span></p>
+<p><b>3.</b> 6 задач на практику, потім 6 на контрольній <b>без ШІ</b></p>
+<p class="mute">Порівняй, скільки балів на практиці й на контрольній. Після цього є квіз.</p>
+</div>
+<div style="text-align:center"><img src="qr.svg" alt="QR-код тренажера" style="width:min(36vh,30vw);border-radius:12px;background:#fff"><p class="mute src" style="margin-top:1vh">claude.ai/artifact/Cob5u9MyeqeNAJoh4p5gqe</p></div>
+</div>
+</section>
+
+<section class="slide" data-who="Спікер 3" data-t="1:00" data-notes="Спочатку висновок: однозначної відповіді немає, але дані показують, що ШІ допомагає, коли підказує, і шкодить, коли думає замість тебе. Потім показати джерела й для кожного сказати одним реченням, що там можна знайти. Подякувати.">
+<h2>Висновок і джерела</h2>
+<p class="q" style="font-size:clamp(20px,2.6vw,34px)">Усе залежить від способу: <span class="blue">підказка</span> допомагає вчитися, <span class="acc">готова відповідь</span> лише здається допомогою.</p>
+<ol class="src">
+<li><b>Bastani та ін. «Generative AI without guardrails can harm learning», PNAS, 2025.</b><br><a href="https://doi.org/10.1073/pnas.2422633122">doi.org/10.1073/pnas.2422633122</a><br><span class="mute">Тут: опис експерименту зі школярами, усі числа (+48%, +127%, −17%), обмеження дослідження.</span></li>
+<li><b>Kosmyna та ін. «Your Brain on ChatGPT», препринт, 2025.</b><br><a href="https://arxiv.org/abs/2506.08872">arxiv.org/abs/2506.08872</a><br><span class="mute">Тут: опис експерименту з ЕЕГ і есе, розмір вибірки, застереження авторів.</span></li>
+<li><b>Wharton Knowledge: «Without guardrails, generative AI can harm education».</b><br><a href="https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education">knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education</a><br><span class="mute">Тут: популярний переказ першого дослідження простою мовою.</span></li>
+</ol>
+</section>
+
+<div class="who" id="who"></div><div class="num" id="num"></div>
+<div class="notes" id="notes"></div>
+<script>
+const S=[...document.querySelectorAll(".slide")]; let i=0;
+function show(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle("on",k===i));
+  const d=S[i].dataset;
+  document.getElementById("num").textContent=(i+1)+" / "+S.length;
+  document.getElementById("who").textContent=d.who+" · ~"+d.t;
+  document.getElementById("notes").textContent="Нотатки ("+d.who+"): "+d.notes;
+  location.hash=i+1;
+}
+addEventListener("keydown",e=>{
+  if(["ArrowRight","PageDown"," "].includes(e.key)) show(i+1);
+  else if(["ArrowLeft","PageUp"].includes(e.key)) show(i-1);
+  else if(e.key==="n"||e.key==="N") document.getElementById("notes").classList.toggle("on");
+  else if(e.key==="f"||e.key==="F") document.documentElement.requestFullscreen?.();
+});
+addEventListener("click",e=>{ if(e.target.closest("a")) return; show(e.clientX>innerWidth/2?i+1:i-1); });
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
