@@ -15,11 +15,12 @@
 | 5 Тренажер (QR), 6 Висновок і джерела | Спікер 3 | ~2:10 |
 Якщо вас двоє: Спікер 1 бере слайди 1–3, Спікер 2 — 4–6.
 
-## Як дати всім тренажер (без GitHub)
-1. Тренажер лежить як сторінка на claude.ai: https://claude.ai/artifact/Cob5u9MyeqeNAJoh4p5gqe
-2. Відкрий її на claude.ai і в меню Share дай доступ за посиланням, інакше її бачиш тільки ти.
-3. QR на слайді 5 веде на це посилання. Якщо посилання зміниться: Requirement already satisfied: segno in /usr/local/lib/python3.13/site-packages (1.6.6), потім .
-4. Запасний варіант: надіслати файл `index.html` у Telegram/Viber, він відкривається в будь-якому браузері без інтернету (крім шрифтів).
+## Як дати всім тренажер
+1. Репозиторій: https://github.com/Pozzi-netiz/trenazher-ai
+2. Увімкни GitHub Pages: Settings → Pages → Branch main, папка / (root) → Save. Через 1–2 хвилини тренажер відкриється за адресою https://pozzi-netiz.github.io/trenazher-ai/
+3. Для приватного репозиторію Pages може вимагати платний план: тоді зроби репозиторій публічним (Settings → Danger zone → Change visibility).
+4. QR на слайді 5 веде на цю адресу. Якщо адреса інша: pip install segno, потім segno "https://НОВА-АДРЕСА" -o qr.svg --scale=10
+5. Запасний варіант: надіслати файл index.html у Telegram/Viber, він відкривається в будь-якому браузері.
 
 ## Джерела (усі перевірені)
 - Bastani та ін., PNAS 2025: https://doi.org/10.1073/pnas.2422633122
